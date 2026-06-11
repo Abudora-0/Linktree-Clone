@@ -113,7 +113,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-4xl font-black text-white mb-3">
-              Everything you need,<br /><span className="text-[#c8f135]">nothing you don't.</span>
+              Everything you need,<br /><span className="text-[#c8f135]">nothing you don&apos;t.</span>
             </h2>
             <p className="text-gray-400">Simple, powerful, free.</p>
           </div>
@@ -139,7 +139,7 @@ export default function Home() {
           </h2>
           <p className="text-gray-400 mb-8">Join 50M+ people using Linktree for their link in bio.</p>
           <Link href="/generate" className="inline-block px-8 py-4 rounded-full bg-[#c8f135] text-[#1a1a1a] font-bold text-lg hover:bg-[#d4f54d] transition-all shadow-xl shadow-[#c8f135]/20 hover:-translate-y-1 duration-300">
-            Get started — it's free
+            Get started — it&apos;s free
           </Link>
         </div>
       </section>
