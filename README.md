@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# LinkTree Clone
+
+**Live Demo:** https://glistening-tarsier-b0cc69.netlify.app
+
+A full-stack Linktree clone where users can create a personalized page with a custom handle and share all their links in one place.
+
+---
+
+## About
+
+LinkTree Clone lets anyone create a public profile page at a unique URL (e.g. `/yourhandle`) and add as many links as they want. Built with Next.js and Prisma, it uses a PostgreSQL database to persist profiles and links. The UI is clean and minimal, focused on the core Linktree experience.
+
+---
+
+## Features
+
+- **Custom handle** — claim a unique URL for your profile
+- **Add multiple links** — store any number of links with labels
+- **Profile picture & bio** — personalize your page with an image and description
+- **Public profile page** — shareable link that anyone can visit
+- **Persistent storage** — all data saved to PostgreSQL via Prisma
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | Full-stack React framework |
+| Prisma | ORM for database access |
+| PostgreSQL (Supabase) | Cloud database |
+| Tailwind CSS | Styling |
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Add your DATABASE_URL
+
+# Push schema to database
+npx prisma migrate dev
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+DATABASE_URL=your_postgresql_connection_string
+NEXT_PUBLIC_HOST=http://localhost:3000/
+```
