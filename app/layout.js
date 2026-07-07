@@ -1,20 +1,18 @@
-import localFont from "next/font/local";
+import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  variable: "--font-display",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const nunito = Nunito({
+  subsets: ["latin"],
+  variable: "--font-body",
 });
 
 export const metadata = {
-  title: "Linktree — Everyone and everything, connected",
+  title: "Linktree — One link, all of you",
   description: "Create a simple link in bio to share everything you create, curate and sell from your Instagram, TikTok, Twitter and other social profiles.",
   icons: { icon: "/favicon.svg" },
 };
@@ -22,7 +20,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        suppressHydrationWarning
+        className={`${fredoka.variable} ${nunito.variable} antialiased`}
+        style={{ fontFamily: "var(--font-body), sans-serif" }}
+      >
         <Navbar />
         {children}
       </body>

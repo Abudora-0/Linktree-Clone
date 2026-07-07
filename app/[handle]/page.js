@@ -16,19 +16,16 @@ function detectPlatform(url = '') {
   return 'link'
 }
 
-const PLATFORM_COLOR = {
-  instagram: 'bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400',
-  twitter:   'bg-black',
-  youtube:   'bg-red-600',
-  github:    'bg-gray-800',
-  linkedin:  'bg-blue-700',
-  tiktok:    'bg-black',
-  spotify:   'bg-green-500',
-  facebook:  'bg-blue-600',
-  link:      'bg-gray-500',
-}
+// rotating candy palette for the link pills
+const CANDY_COLORS = [
+  { bg: '#ff5d73', text: '#ffffff' },
+  { bg: '#ffc94d', text: '#3b2f4a' },
+  { bg: '#4fd1a5', text: '#ffffff' },
+  { bg: '#5ec8f2', text: '#ffffff' },
+  { bg: '#b79ef7', text: '#ffffff' },
+]
 
-function PlatformIcon({ platform }) {
+function PlatformIcon({ platform, color = 'currentColor' }) {
   const icons = {
     instagram: <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>,
     twitter:   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>,
@@ -42,11 +39,11 @@ function PlatformIcon({ platform }) {
   }
   const d = icons[platform]
   if (!d) return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
     </svg>
   )
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="white">{d}</svg>
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill={color}>{d}</svg>
 }
 
 export default async function Page({ params }) {
@@ -60,46 +57,55 @@ export default async function Page({ params }) {
   const links      = Array.isArray(item.links) ? item.links : JSON.parse(item.links)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e] flex flex-col items-center py-16 px-4">
+    <div className="min-h-screen flex flex-col items-center py-16 px-4 relative overflow-hidden">
 
-      <div className="w-full max-w-sm flex flex-col items-center gap-3">
+      {/* floating candy shapes */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <span className="absolute top-16 left-[12%] w-8 h-8 rounded-full bg-[#ffc94d]/40 animate-bob" />
+        <span className="absolute top-40 right-[10%] w-5 h-5 rounded-full bg-[#ff5d73]/30 animate-wiggle" />
+        <span className="absolute bottom-32 left-[18%] w-6 h-6 rounded-lg rotate-12 bg-[#4fd1a5]/30 animate-wiggle" />
+        <span className="absolute bottom-16 right-[20%] w-9 h-9 rounded-full bg-[#5ec8f2]/30 animate-bob" />
+      </div>
+
+      <div className="relative w-full max-w-sm flex flex-col items-center gap-3">
 
         {item.pic ? (
           <img
             src={item.pic}
             alt={handle}
-            className="w-24 h-24 rounded-full object-cover border-4 border-white/20 shadow-xl"
+            className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-[0_0_0_3px_#ffc94d,0_12px_28px_-8px_rgba(59,47,74,0.3)]"
           />
         ) : (
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#c8f135] to-[#26c485] flex items-center justify-center text-3xl font-black text-[#1a1a1a] shadow-xl">
+          <div className="w-24 h-24 rounded-full bg-[#ffc94d] border-4 border-white shadow-[0_0_0_3px_#ff5d73,0_12px_28px_-8px_rgba(59,47,74,0.3)] flex items-center justify-center text-3xl font-bubble font-semibold text-[#3b2f4a]">
             {initial}
           </div>
         )}
 
-        <h1 className="font-black text-white text-xl tracking-tight">@{item.handle}</h1>
+        <h1 className="font-bubble font-semibold text-[#3b2f4a] text-2xl">@{item.handle}</h1>
 
         {item.desc && (
-          <p className="text-white/60 text-sm text-center max-w-xs leading-relaxed">{item.desc}</p>
+          <p className="text-[#3b2f4a]/55 text-sm font-semibold text-center max-w-xs leading-relaxed">{item.desc}</p>
         )}
 
         <CopyButton url={profileUrl} />
 
-        <div className="w-full flex flex-col gap-3 mt-3">
+        <div className="w-full flex flex-col gap-3.5 mt-4">
           {links.map((l, i) => {
             const platform = detectPlatform(l.link)
-            const color    = PLATFORM_COLOR[platform]
+            const candy    = CANDY_COLORS[i % CANDY_COLORS.length]
             return (
               <Link
                 key={i}
                 href={l.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-btn w-full bg-white rounded-2xl flex items-center gap-4 px-4 py-4 shadow-md"
+                className="link-btn w-full rounded-full flex items-center gap-4 px-5 py-4 border-[3px] border-white shadow-[0_6px_20px_-6px_rgba(59,47,74,0.25)]"
+                style={{ background: candy.bg, color: candy.text }}
               >
-                <div className={`w-9 h-9 rounded-xl ${color} flex items-center justify-center flex-shrink-0`}>
-                  <PlatformIcon platform={platform} />
-                </div>
-                <span className="flex-1 text-center font-bold text-gray-800 text-sm pr-9">
+                <span className="flex-shrink-0 opacity-90">
+                  <PlatformIcon platform={platform} color={candy.text} />
+                </span>
+                <span className="flex-1 text-center font-bold text-sm pr-6">
                   {l.linktext}
                 </span>
               </Link>
@@ -107,13 +113,13 @@ export default async function Page({ params }) {
           })}
         </div>
 
-        <div className="mt-8 flex items-center gap-1.5 opacity-50">
-          <div className="w-5 h-5 rounded-md bg-[#1a1a1a] flex items-center justify-center">
-            <svg width="11" height="11" viewBox="0 0 32 32" fill="none">
-              <path d="M16 2L8 12h5l-3 7h5v8h2v-8h5l-3-7h5L16 2z" fill="#c8f135"/>
-            </svg>
+        <div className="mt-10 flex items-center gap-2 opacity-60">
+          <div className="w-5 h-5 rounded-md bg-[#ff5d73] flex flex-col items-center justify-center gap-[2px]">
+            <span className="block w-[55%] h-[2px] rounded-full bg-[#fff8ef]" />
+            <span className="block w-[55%] h-[2px] rounded-full bg-[#ffc94d]" />
+            <span className="block w-[55%] h-[2px] rounded-full bg-[#fff8ef]" />
           </div>
-          <span className="text-white text-xs font-semibold">Linktree</span>
+          <span className="text-[#3b2f4a] text-xs font-bold">Linktree</span>
         </div>
       </div>
     </div>

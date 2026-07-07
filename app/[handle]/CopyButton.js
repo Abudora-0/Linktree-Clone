@@ -15,7 +15,7 @@ export default function CopyButton({ url }) {
   return (
     <button
       onClick={copy}
-      className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/20 transition-all"
+      className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-[#3b2f4a]/15 text-[#3b2f4a] text-xs font-bold hover:border-[#ff5d73] hover:text-[#ff5d73] transition-all shadow-sm"
     >
       {copied ? (
         <>

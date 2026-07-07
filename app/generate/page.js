@@ -32,36 +32,40 @@ const PlatformIcon = ({ platform, size = 16 }) => {
   return icons[platform] || icons.link
 }
 
+const PREVIEW_COLORS = ['#ff5d73', '#ffc94d', '#4fd1a5', '#5ec8f2', '#b79ef7']
+
 // ── Live Preview ──────────────────────────────────────────────────────────────
 function LivePreview({ handle, pic, desc, links }) {
   const hasContent = handle || pic || desc || links.some(l => l.linktext)
   return (
     <div className="sticky top-24 flex flex-col items-center">
-      <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-4">Live Preview</p>
-      <div className="w-60 h-[480px] bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e] rounded-[2.5rem] border-4 border-[#c8f135]/20 shadow-2xl shadow-[#c8f135]/5 overflow-hidden flex flex-col items-center pt-8 px-4 gap-3 relative">
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-1.5 bg-[#2a2a2a] rounded-full" />
-
+      <p className="text-[#3b2f4a]/40 text-xs font-bold uppercase tracking-widest mb-4">Live preview</p>
+      <div className="sticker w-60 h-[480px] !rounded-[2.5rem] overflow-hidden flex flex-col items-center pt-9 px-4 gap-3 relative">
         {!hasContent ? (
           <div className="flex-1 flex items-center justify-center">
-            <p className="text-gray-600 text-xs text-center px-4">Fill in the form to see your Linktree preview here.</p>
+            <p className="text-[#3b2f4a]/35 text-xs font-bold text-center px-4">Fill in the form to see your page come to life here ✨</p>
           </div>
         ) : (
-          <div className="w-full flex flex-col items-center gap-2 overflow-y-auto pb-4 scrollbar-hide">
+          <div className="w-full flex flex-col items-center gap-2 overflow-y-auto pb-4">
             {pic ? (
-              <img src={pic} alt="profile" className="w-16 h-16 rounded-full object-cover border-2 border-[#c8f135]" onError={e => e.target.style.display = 'none'} />
+              <img src={pic} alt="profile" className="w-16 h-16 rounded-full object-cover border-[3px] border-[#ffc94d]" onError={e => e.target.style.display = 'none'} />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#c8f135] to-[#26c485] flex items-center justify-center text-xl font-black text-[#1a1a1a]">
+              <div className="w-16 h-16 rounded-full bg-[#ffc94d] flex items-center justify-center text-xl font-bubble font-semibold text-[#3b2f4a]">
                 {handle ? handle[0].toUpperCase() : '?'}
               </div>
             )}
-            <p className="text-white font-bold text-sm">@{handle || 'yourhandle'}</p>
-            {desc && <p className="text-gray-400 text-[10px] text-center leading-tight">{desc}</p>}
+            <p className="font-bubble font-semibold text-[#3b2f4a] text-sm">@{handle || 'yourhandle'}</p>
+            {desc && <p className="text-[#3b2f4a]/50 text-[10px] font-bold text-center leading-tight">{desc}</p>}
             <div className="w-full flex flex-col gap-2 mt-1">
               {links.filter(l => l.linktext).map((l, i) => {
                 const platform = detectPlatform(l.link)
                 return (
-                  <div key={i} className="w-full py-2.5 px-3 rounded-xl bg-white text-[#1a1a1a] text-[11px] font-bold flex items-center gap-2 shadow-sm">
-                    <span className="flex-shrink-0 opacity-60"><PlatformIcon platform={platform} size={12}/></span>
+                  <div
+                    key={i}
+                    className="w-full py-2.5 px-3 rounded-full text-white text-[11px] font-bold flex items-center gap-2"
+                    style={{ background: PREVIEW_COLORS[i % PREVIEW_COLORS.length] }}
+                  >
+                    <span className="flex-shrink-0 opacity-80"><PlatformIcon platform={platform} size={12}/></span>
                     <span className="flex-1 text-center truncate">{l.linktext}</span>
                   </div>
                 )
@@ -117,57 +121,54 @@ function GenerateForm() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#0d0d0d] pt-16 overflow-hidden">
-      {/* Same glow orbs as home page */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#c8f135]/8 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#26c485]/8 rounded-full blur-3xl" />
-      </div>
-      <div className="relative max-w-5xl mx-auto px-5 py-10 grid md:grid-cols-2 gap-10 items-start">
+    <div className="relative min-h-screen pt-16">
+      <div className="relative max-w-5xl mx-auto px-5 py-12 grid md:grid-cols-2 gap-10 items-start">
 
         {/* ── Form ── */}
         <div>
-          <h1 className="text-3xl font-black text-white mb-1">Create your Linktree</h1>
-          <p className="text-gray-500 text-sm mb-8">Set up your link in bio page in minutes.</p>
+          <h1 className="font-bubble font-semibold text-3xl md:text-4xl text-[#3b2f4a] mb-1">
+            Build your page 🎨
+          </h1>
+          <p className="text-[#3b2f4a]/50 font-bold text-sm mb-8">Set up your link in bio page in minutes.</p>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
 
             {/* Handle */}
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-              <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
+            <div className="sticker p-5">
+              <label className="block text-xs font-bold text-[#3b2f4a]/50 uppercase tracking-wider mb-3">
                 Your handle
               </label>
-              <div className="flex items-center rounded-xl overflow-hidden border border-white/10 focus-within:border-[#c8f135]/50 transition-colors">
-                <span className="px-3 py-3 bg-white/5 text-gray-500 text-sm border-r border-white/10 whitespace-nowrap">linktr.ee/</span>
+              <div className="flex items-center rounded-2xl overflow-hidden border-[2.5px] border-[#3b2f4a]/15 focus-within:border-[#ff5d73] transition-colors bg-white">
+                <span className="px-3 py-3 bg-[#fff1d6] text-[#3b2f4a]/60 text-sm font-bold border-r-[2.5px] border-[#3b2f4a]/10 whitespace-nowrap">linktr.ee/</span>
                 <input
                   type="text"
                   value={handle}
                   onChange={e => setHandle(e.target.value.replace(/\s/g, ''))}
                   placeholder="yourhandle"
-                  className="flex-1 px-3 py-3 text-sm text-white placeholder-gray-600 focus:outline-none bg-transparent"
+                  className="flex-1 px-3 py-3 text-sm text-[#3b2f4a] placeholder-[#b3a8c4] focus:outline-none bg-transparent min-w-0"
                 />
               </div>
             </div>
 
             {/* Links */}
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-              <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
+            <div className="sticker p-5">
+              <label className="block text-xs font-bold text-[#3b2f4a]/50 uppercase tracking-wider mb-3">
                 Your links
               </label>
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {links.map((l, i) => {
                   const platform = detectPlatform(l.link)
                   return (
                     <div key={i} className="flex gap-2 items-start">
                       <div className="flex-1 flex flex-col gap-2">
-                        <div className="flex items-center gap-2 rounded-xl border border-white/10 overflow-hidden focus-within:border-[#c8f135]/50 transition-colors bg-white/5">
-                          <span className="pl-3 text-gray-500 flex-shrink-0"><PlatformIcon platform={platform} size={15}/></span>
+                        <div className="flex items-center gap-2 rounded-2xl border-[2.5px] border-[#3b2f4a]/15 overflow-hidden focus-within:border-[#ff5d73] transition-colors bg-white">
+                          <span className="pl-3 text-[#3b2f4a]/40 flex-shrink-0"><PlatformIcon platform={platform} size={15}/></span>
                           <input
                             type="url"
                             value={l.link}
                             onChange={e => updateLink(i, 'link', e.target.value)}
                             placeholder="https://..."
-                            className="flex-1 px-2 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none bg-transparent"
+                            className="flex-1 px-2 py-2.5 text-sm text-[#3b2f4a] placeholder-[#b3a8c4] focus:outline-none bg-transparent min-w-0"
                           />
                         </div>
                         <input
@@ -175,12 +176,12 @@ function GenerateForm() {
                           value={l.linktext}
                           onChange={e => updateLink(i, 'linktext', e.target.value)}
                           placeholder="Display text (e.g. My Instagram)"
-                          className="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#c8f135]/50 transition-colors"
+                          className="candy-input"
                         />
                       </div>
                       {links.length > 1 && (
-                        <button onClick={() => removeLink(i)} className="mt-2 p-2 rounded-lg text-gray-600 hover:text-red-400 hover:bg-red-500/10 transition-all flex-shrink-0">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <button onClick={() => removeLink(i)} className="mt-2 p-2 rounded-xl text-[#3b2f4a]/30 hover:text-[#ff5d73] hover:bg-[#ffe3e8] transition-all flex-shrink-0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                           </svg>
                         </button>
@@ -189,15 +190,15 @@ function GenerateForm() {
                   )
                 })}
               </div>
-              <button onClick={addLink} className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-[#c8f135] hover:text-[#d4f54d] transition-colors">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <button onClick={addLink} className="mt-4 flex items-center gap-1.5 text-sm font-bold text-[#ff5d73] hover:text-[#e14b60] transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Add another link
               </button>
             </div>
 
             {/* Profile */}
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-              <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
+            <div className="sticker p-5">
+              <label className="block text-xs font-bold text-[#3b2f4a]/50 uppercase tracking-wider mb-3">
                 Profile
               </label>
               <div className="space-y-3">
@@ -206,7 +207,7 @@ function GenerateForm() {
                   value={pic}
                   onChange={e => setPic(e.target.value)}
                   placeholder="Profile picture URL (optional)"
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#c8f135]/50 transition-colors"
+                  className="candy-input"
                 />
                 <textarea
                   value={desc}
@@ -214,23 +215,23 @@ function GenerateForm() {
                   placeholder="Short bio (optional)"
                   rows={2}
                   maxLength={120}
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#c8f135]/50 transition-colors resize-none"
+                  className="candy-input resize-none"
                 />
-                <p className="text-right text-xs text-gray-600">{desc.length}/120</p>
+                <p className="text-right text-xs font-bold text-[#3b2f4a]/30">{desc.length}/120</p>
               </div>
             </div>
 
             {/* Status messages */}
             {status === 'error' && (
-              <div className="px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-2">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <div className="px-4 py-3 rounded-2xl bg-[#ffe3e8] border-2 border-[#ff5d73]/40 text-[#d13c52] text-sm font-bold flex items-center gap-2">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
                 {message}
               </div>
             )}
             {status === 'success' && (
-              <div className="px-4 py-3 rounded-xl bg-[#c8f135]/10 border border-[#c8f135]/20 text-[#c8f135] text-sm">
-                <p className="font-bold mb-0.5">You&apos;re live!</p>
-                <Link href={`/${handle}`} className="underline font-medium text-white/80 hover:text-white transition-colors">
+              <div className="px-4 py-3 rounded-2xl bg-[#e0f7ee] border-2 border-[#4fd1a5]/50 text-[#1e7d5f] text-sm font-bold">
+                <p className="mb-0.5">🎉 You&apos;re live!</p>
+                <Link href={`/${handle}`} className="underline underline-offset-2 hover:text-[#3b2f4a] transition-colors">
                   Visit your Linktree →
                 </Link>
               </div>
@@ -239,14 +240,14 @@ function GenerateForm() {
             <button
               onClick={handleSubmit}
               disabled={status === 'loading'}
-              className="w-full py-4 rounded-full bg-[#c8f135] text-[#1a1a1a] font-bold text-base hover:bg-[#d4f54d] disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-lg shadow-[#c8f135]/20 hover:-translate-y-0.5 duration-200"
+              className="candy-btn w-full bg-[#ff5d73] text-white text-base py-4"
             >
               {status === 'loading' ? (
                 <span className="flex items-center justify-center gap-2">
                   <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>
                   Creating your Linktree…
                 </span>
-              ) : 'Create my Linktree'}
+              ) : 'Create my Linktree ✦'}
             </button>
           </div>
         </div>
@@ -260,7 +261,7 @@ function GenerateForm() {
 
 export default function Generate() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0d0d0d] flex items-center justify-center"><p className="text-gray-600">Loading…</p></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><p className="text-[#3b2f4a]/40 font-bold">Loading…</p></div>}>
       <GenerateForm />
     </Suspense>
   )
