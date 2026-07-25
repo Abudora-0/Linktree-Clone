@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--candy-coral) var(--candy-bg);
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--candy-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--candy-coral);
+  border-radius: 999px;
+  border: 3px solid var(--candy-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e14b60;
+}
+
 :root {
   --candy-bg: #fff8ef;
   --candy-ink: #3b2f4a;

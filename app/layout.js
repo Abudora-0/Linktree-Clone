@@ -12,7 +12,7 @@ const nunito = Nunito({
 });
 
 export const metadata = {
-  title: "Linktree — One link, all of you",
+  title: "Linktree: One link, all of you",
   description: "Create a simple link in bio to share everything you create, curate and sell from your Instagram, TikTok, Twitter and other social profiles.",
   icons: { icon: "/favicon.svg" },
 };

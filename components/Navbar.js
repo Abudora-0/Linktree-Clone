@@ -3,6 +3,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
+const navLinks = [
+  { label: 'Templates', anchor: 'templates' },
+  { label: 'Discover', anchor: 'features' },
+  { label: 'Pricing', anchor: 'pricing' },
+  { label: 'Learn', anchor: 'learn' },
+]
+
 const CandyLogo = ({ size = 34 }) => (
   <div
     style={{ width: size, height: size }}
@@ -35,10 +42,10 @@ export default function Navbar() {
 
         {/* Desktop nav links */}
         <ul className="hidden md:flex items-center gap-6">
-          {['Templates', 'Discover', 'Pricing', 'Learn'].map(item => (
-            <li key={item}>
-              <Link href="/" className="text-sm font-bold text-[#3b2f4a]/60 hover:text-[#3b2f4a] transition-colors">
-                {item}
+          {navLinks.map(({ label, anchor }) => (
+            <li key={label}>
+              <Link href={`/#${anchor}`} className="text-sm font-bold text-[#3b2f4a]/60 hover:text-[#3b2f4a] transition-colors">
+                {label}
               </Link>
             </li>
           ))}
@@ -69,8 +76,8 @@ export default function Navbar() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="md:hidden bg-[#fff8ef] border-t-2 border-[#3b2f4a]/10 px-5 py-4 flex flex-col gap-4">
-          {['Templates', 'Discover', 'Pricing', 'Learn'].map(item => (
-            <Link key={item} href="/" className="text-[#3b2f4a] font-bold" onClick={() => setMobileOpen(false)}>{item}</Link>
+          {navLinks.map(({ label, anchor }) => (
+            <Link key={label} href={`/#${anchor}`} className="text-[#3b2f4a] font-bold" onClick={() => setMobileOpen(false)}>{label}</Link>
           ))}
           <Link
             href="/generate"

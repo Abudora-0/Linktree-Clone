@@ -1,5 +1,5 @@
 "use client"
-import { useState, Suspense } from 'react'
+import { useState, useRef, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 
@@ -33,6 +33,109 @@ const PlatformIcon = ({ platform, size = 16 }) => {
 }
 
 const PREVIEW_COLORS = ['#ff5d73', '#ffc94d', '#4fd1a5', '#5ec8f2', '#b79ef7']
+const CROP_SIZE = 260
+const CROP_EXPORT = 480
+
+// ── Profile photo cropper (drag to reposition, slider to zoom) ────────────────
+function ImageCropper({ src, onCancel, onConfirm }) {
+  const imgRef = useRef(null)
+  const dragRef = useRef(null)
+  const [natural, setNatural] = useState({ w: 0, h: 0 })
+  const [zoom, setZoom] = useState(1)
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+
+  const baseScale = natural.w && natural.h ? Math.max(CROP_SIZE / natural.w, CROP_SIZE / natural.h) : 0
+  const scale = baseScale * zoom
+  const dispW = natural.w * scale
+  const dispH = natural.h * scale
+  const maxX = Math.max(0, (dispW - CROP_SIZE) / 2)
+  const maxY = Math.max(0, (dispH - CROP_SIZE) / 2)
+  const clamp = (val, max) => Math.min(max, Math.max(-max, val))
+
+  const onImgLoad = (e) => {
+    setNatural({ w: e.target.naturalWidth, h: e.target.naturalHeight })
+    setOffset({ x: 0, y: 0 })
+    setZoom(1)
+  }
+
+  const startDrag = (x, y) => { dragRef.current = { x, y, origin: offset } }
+  const moveDrag = (x, y) => {
+    if (!dragRef.current) return
+    const { x: startX, y: startY, origin } = dragRef.current
+    setOffset({ x: clamp(origin.x + (x - startX), maxX), y: clamp(origin.y + (y - startY), maxY) })
+  }
+  const endDrag = () => { dragRef.current = null }
+
+  const changeZoom = (value) => {
+    setZoom(value)
+    const newScale = baseScale * value
+    const newMaxX = Math.max(0, (natural.w * newScale - CROP_SIZE) / 2)
+    const newMaxY = Math.max(0, (natural.h * newScale - CROP_SIZE) / 2)
+    setOffset(o => ({ x: clamp(o.x, newMaxX), y: clamp(o.y, newMaxY) }))
+  }
+
+  const handleConfirm = () => {
+    const img = imgRef.current
+    if (!img || !natural.w) return
+    const left = CROP_SIZE / 2 - dispW / 2 + offset.x
+    const top  = CROP_SIZE / 2 - dispH / 2 + offset.y
+    const sSize = CROP_SIZE / scale
+    const sx = Math.max(0, Math.min(natural.w - sSize, -left / scale))
+    const sy = Math.max(0, Math.min(natural.h - sSize, -top / scale))
+    const canvas = document.createElement('canvas')
+    canvas.width = CROP_EXPORT
+    canvas.height = CROP_EXPORT
+    const ctx = canvas.getContext('2d')
+    ctx.drawImage(img, sx, sy, sSize, sSize, 0, 0, CROP_EXPORT, CROP_EXPORT)
+    onConfirm(canvas.toDataURL('image/jpeg', 0.92))
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] bg-[#3b2f4a]/60 backdrop-blur-sm flex items-center justify-center p-4"
+      onMouseMove={e => moveDrag(e.clientX, e.clientY)}
+      onMouseUp={endDrag}
+      onMouseLeave={endDrag}
+      onTouchMove={e => { const t = e.touches[0]; moveDrag(t.clientX, t.clientY) }}
+      onTouchEnd={endDrag}
+    >
+      <div className="sticker bg-white p-6 w-full max-w-xs flex flex-col items-center gap-5" onClick={e => e.stopPropagation()}>
+        <div>
+          <h3 className="font-bubble font-semibold text-lg text-[#3b2f4a] mb-1 text-center">Adjust your photo</h3>
+          <p className="text-[#3b2f4a]/50 text-xs font-bold text-center">Drag to reposition, slide to zoom.</p>
+        </div>
+        <div
+          className="relative rounded-full overflow-hidden border-[3px] border-[#3b2f4a]/15 cursor-grab active:cursor-grabbing select-none touch-none flex-shrink-0"
+          style={{ width: CROP_SIZE, height: CROP_SIZE }}
+          onMouseDown={e => { e.preventDefault(); startDrag(e.clientX, e.clientY) }}
+          onTouchStart={e => { const t = e.touches[0]; startDrag(t.clientX, t.clientY) }}
+        >
+          <img
+            ref={imgRef}
+            src={src}
+            alt="crop preview"
+            onLoad={onImgLoad}
+            draggable={false}
+            style={{ position: 'absolute', width: dispW, height: dispH, left: CROP_SIZE / 2 - dispW / 2 + offset.x, top: CROP_SIZE / 2 - dispH / 2 + offset.y, maxWidth: 'none' }}
+          />
+        </div>
+        <input
+          type="range"
+          min="1"
+          max="3"
+          step="0.01"
+          value={zoom}
+          onChange={e => changeZoom(parseFloat(e.target.value))}
+          className="w-full accent-[#ff5d73]"
+        />
+        <div className="flex gap-3 w-full">
+          <button type="button" onClick={onCancel} className="candy-btn flex-1 bg-white text-[#3b2f4a] text-sm py-2.5">Cancel</button>
+          <button type="button" onClick={handleConfirm} className="candy-btn flex-1 bg-[#ff5d73] text-white text-sm py-2.5">Use photo</button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 // ── Live Preview ──────────────────────────────────────────────────────────────
 function LivePreview({ handle, pic, desc, links }) {
@@ -87,12 +190,22 @@ function GenerateForm() {
   const [desc, setDesc]     = useState('')
   const [status, setStatus] = useState(null)   // null | 'loading' | 'success' | 'error'
   const [message, setMessage] = useState('')
+  const [cropSrc, setCropSrc] = useState(null)
 
   const updateLink = (i, field, value) => {
     setLinks(prev => prev.map((l, idx) => idx === i ? { ...l, [field]: value } : l))
   }
   const addLink    = () => setLinks(prev => [...prev, { link: '', linktext: '' }])
   const removeLink = (i) => setLinks(prev => prev.filter((_, idx) => idx !== i))
+
+  const handlePicUpload = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => setCropSrc(reader.result)
+    reader.readAsDataURL(file)
+    e.target.value = ''
+  }
 
   const handleSubmit = async () => {
     if (!handle.trim()) { setStatus('error'); setMessage('Handle is required.'); return }
@@ -122,6 +235,13 @@ function GenerateForm() {
 
   return (
     <div className="relative min-h-screen pt-16">
+      {cropSrc && (
+        <ImageCropper
+          src={cropSrc}
+          onCancel={() => setCropSrc(null)}
+          onConfirm={(dataUrl) => { setPic(dataUrl); setCropSrc(null) }}
+        />
+      )}
       <div className="relative max-w-5xl mx-auto px-5 py-12 grid md:grid-cols-2 gap-10 items-start">
 
         {/* ── Form ── */}
@@ -202,13 +322,21 @@ function GenerateForm() {
                 Profile
               </label>
               <div className="space-y-3">
-                <input
-                  type="url"
-                  value={pic}
-                  onChange={e => setPic(e.target.value)}
-                  placeholder="Profile picture URL (optional)"
-                  className="candy-input"
-                />
+                <div className="flex items-center gap-3">
+                  {pic && (
+                    <img src={pic} alt="profile preview" className="w-11 h-11 rounded-full object-cover border-2 border-[#3b2f4a]/15 flex-shrink-0" onError={e => e.target.style.display = 'none'} />
+                  )}
+                  <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border-[2.5px] border-dashed border-[#3b2f4a]/20 text-[#3b2f4a]/50 text-sm font-bold cursor-pointer hover:border-[#ff5d73] hover:text-[#ff5d73] transition-colors">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Upload photo
+                    <input type="file" accept="image/*" onChange={handlePicUpload} className="hidden" />
+                  </label>
+                  {pic && (
+                    <button type="button" onClick={() => setPic('')} className="p-2 rounded-xl text-[#3b2f4a]/30 hover:text-[#ff5d73] hover:bg-[#ffe3e8] transition-all flex-shrink-0">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  )}
+                </div>
                 <textarea
                   value={desc}
                   onChange={e => setDesc(e.target.value)}

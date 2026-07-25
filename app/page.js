@@ -9,14 +9,14 @@ const features = [
     bg: "#ffe3e8",
     accent: "#ff5d73",
     title: "One link for everything",
-    desc: "Share your Instagram, TikTok, Twitter, website, store, and more — all from a single link.",
+    desc: "Share your Instagram, TikTok, Twitter, website, store, and more, all from a single link.",
   },
   {
     emoji: "⏱️",
     bg: "#fff1d6",
     accent: "#e2a71d",
     title: "Set up in minutes",
-    desc: "Claim your handle, add your links, set a profile picture — your page is live instantly.",
+    desc: "Claim your handle, add your links, set a profile picture, and your page is live instantly.",
   },
   {
     emoji: "🌍",
@@ -32,6 +32,76 @@ const mockLinks = [
   { label: "New video 🎬", bg: "#ffc94d" },
   { label: "Shop my prints", bg: "#4fd1a5" },
   { label: "Portfolio", bg: "#5ec8f2" },
+]
+
+const templates = [
+  {
+    name: "Candy",
+    bg: "#ffe3e8",
+    avatarBg: "#ff5d73",
+    links: [{ bg: "#ff5d73" }, { bg: "#ffc94d" }, { bg: "#3b2f4a" }],
+  },
+  {
+    name: "Ocean",
+    bg: "#e3f3fc",
+    avatarBg: "#5ec8f2",
+    links: [{ bg: "#5ec8f2" }, { bg: "#3b2f4a" }, { bg: "#4fd1a5" }],
+  },
+  {
+    name: "Mint",
+    bg: "#e0f7ee",
+    avatarBg: "#4fd1a5",
+    links: [{ bg: "#4fd1a5" }, { bg: "#ffc94d" }, { bg: "#3b2f4a" }],
+  },
+  {
+    name: "Lilac",
+    bg: "#f3ecfe",
+    avatarBg: "#b79ef7",
+    links: [{ bg: "#b79ef7" }, { bg: "#ff5d73" }, { bg: "#3b2f4a" }],
+  },
+]
+
+const plans = [
+  {
+    name: "Free",
+    price: "$0",
+    period: "forever",
+    bg: "#ffffff",
+    accent: "#3b2f4a",
+    cta: "Get started",
+    perks: ["Unlimited links", "Live preview while you build", "Custom profile picture & bio"],
+  },
+  {
+    name: "Pro",
+    price: "$5",
+    period: "/mo",
+    bg: "#ffe3e8",
+    accent: "#ff5d73",
+    badge: "Coming soon",
+    cta: "Notify me",
+    perks: ["Custom themes", "Click analytics", "Priority support"],
+  },
+]
+
+const steps = [
+  {
+    emoji: "✍️",
+    bg: "#e0f7ee",
+    title: "Claim your handle",
+    desc: "Pick the name people will find you at, no account or password needed.",
+  },
+  {
+    emoji: "🔗",
+    bg: "#fff1d6",
+    title: "Add your links",
+    desc: "Drop in every profile, shop and video you want people to see.",
+  },
+  {
+    emoji: "🚀",
+    bg: "#ffe3e8",
+    title: "Share everywhere",
+    desc: "Drop your one link in your Instagram, TikTok or YouTube bio and you're set.",
+  },
 ]
 
 export default function Home() {
@@ -72,7 +142,7 @@ export default function Home() {
             </h1>
 
             <p className="text-[#3b2f4a]/60 text-lg font-semibold mb-8 leading-relaxed max-w-md">
-              One friendly link in bio for everything you create, curate and sell — across every platform you&apos;re on.
+              One friendly link in bio for everything you create, curate and sell, across every platform you&apos;re on.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 max-w-md">
@@ -89,7 +159,7 @@ export default function Home() {
                 disabled={!handle.trim()}
                 className="candy-btn bg-[#ff5d73] text-white text-sm px-6 py-3.5 whitespace-nowrap"
               >
-                Claim it — free
+                Claim it for free
               </button>
             </div>
             <p className="text-[#3b2f4a]/40 text-xs font-bold mt-3 ml-1">Free forever. No credit card needed.</p>
@@ -119,8 +189,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Templates ── */}
+      <section id="templates" className="py-20 md:py-24 px-6 scroll-mt-20">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="font-bubble font-semibold text-3xl md:text-4xl text-[#3b2f4a] mb-3">
+              Pick a <span className="text-[#ff5d73]">template</span>
+            </h2>
+            <p className="text-[#3b2f4a]/50 font-bold">Every page starts from a look you&apos;ll love.</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {templates.map(t => (
+              <Link
+                key={t.name}
+                href="/generate"
+                className="sticker sticker-tilt overflow-hidden flex flex-col items-center pt-7 px-4 pb-5 gap-2.5 group"
+                style={{ background: t.bg }}
+              >
+                <div
+                  className="w-12 h-12 rounded-full border-[3px] border-white shadow-sm flex-shrink-0"
+                  style={{ background: t.avatarBg }}
+                />
+                <div className="w-full flex flex-col gap-1.5 mt-1">
+                  {t.links.map((l, i) => (
+                    <div key={i} className="w-full h-4 rounded-full" style={{ background: l.bg }} />
+                  ))}
+                </div>
+                <p className="font-bubble font-semibold text-[#3b2f4a] text-sm mt-2 group-hover:text-[#ff5d73] transition-colors">{t.name}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Features ── */}
-      <section className="py-20 md:py-24 px-6">
+      <section id="features" className="py-20 md:py-24 px-6 scroll-mt-20">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="font-bubble font-semibold text-3xl md:text-4xl text-[#3b2f4a] mb-3">
@@ -145,6 +248,74 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Pricing ── */}
+      <section id="pricing" className="py-20 md:py-24 px-6 scroll-mt-20">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="font-bubble font-semibold text-3xl md:text-4xl text-[#3b2f4a] mb-3">
+              Simple, honest <span className="text-[#ff5d73]">pricing</span>
+            </h2>
+            <p className="text-[#3b2f4a]/50 font-bold">Start free. Upgrade whenever you want more.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-7">
+            {plans.map(p => (
+              <div key={p.name} className="sticker sticker-tilt p-8 relative" style={{ background: p.bg }}>
+                {p.badge && (
+                  <span className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-[#3b2f4a] text-white text-[10px] font-bold uppercase tracking-wide">
+                    {p.badge}
+                  </span>
+                )}
+                <h3 className="font-bubble font-semibold text-xl text-[#3b2f4a] mb-1">{p.name}</h3>
+                <p className="mb-5">
+                  <span className="font-bubble font-semibold text-4xl text-[#3b2f4a]">{p.price}</span>
+                  <span className="text-[#3b2f4a]/50 text-sm font-bold ml-1">{p.period}</span>
+                </p>
+                <ul className="space-y-2.5 mb-8">
+                  {p.perks.map(perk => (
+                    <li key={perk} className="flex items-center gap-2 text-sm font-semibold text-[#3b2f4a]/70">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={p.accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+                      {perk}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/generate" className="candy-btn w-full text-center text-sm py-3" style={{ background: p.accent, color: '#fff' }}>
+                  {p.cta}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Learn / how it works ── */}
+      <section id="learn" className="py-20 md:py-24 px-6 scroll-mt-20" style={{ background: '#fff1d6' }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="font-bubble font-semibold text-3xl md:text-4xl text-[#3b2f4a] mb-3">
+              How it <span className="text-[#ff5d73]">works</span>
+            </h2>
+            <p className="text-[#3b2f4a]/50 font-bold">Three steps, no learning curve.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-7">
+            {steps.map((s, i) => (
+              <div key={s.title} className="sticker p-7 relative">
+                <div className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-[#3b2f4a] text-white text-sm font-bubble font-semibold flex items-center justify-center">
+                  {i + 1}
+                </div>
+                <div
+                  className="w-13 h-13 p-3 rounded-2xl inline-flex items-center justify-center text-2xl mb-5"
+                  style={{ background: s.bg }}
+                >
+                  {s.emoji}
+                </div>
+                <h3 className="font-bubble font-semibold text-lg text-[#3b2f4a] mb-2">{s.title}</h3>
+                <p className="text-[#3b2f4a]/55 text-sm font-semibold leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA ── */}
       <section className="py-20 px-6">
         <div className="max-w-2xl mx-auto">
@@ -154,14 +325,14 @@ export default function Home() {
             </h2>
             <p className="text-[#3b2f4a]/60 font-bold mb-8">Join 50M+ people using Linktree for their link in bio.</p>
             <Link href="/generate" className="candy-btn inline-block bg-[#3b2f4a] text-white text-lg px-9 py-4">
-              Get started — it&apos;s free
+              Get started for free
             </Link>
           </div>
         </div>
       </section>
 
       {/* ── Footer ── */}
-      <footer className="border-t-[3px] border-[#3b2f4a]/10 py-8 px-6">
+      <footer id="footer" className="border-t-[3px] border-[#3b2f4a]/10 py-8 px-6 scroll-mt-20">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-[#ff5d73] flex flex-col items-center justify-center gap-[2.5px]">

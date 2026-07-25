@@ -1,8 +1,17 @@
 # LinkTree Clone
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)](https://www.prisma.io/)
+[![Supabase](https://img.shields.io/badge/Database-Supabase%20Postgres-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Live Demo](https://img.shields.io/badge/demo-online-brightgreen)](https://glistening-tarsier-b0cc69.netlify.app)
+
 **Live Demo:** https://glistening-tarsier-b0cc69.netlify.app
 
 A full-stack Linktree clone where users can create a personalized page with a custom handle and share all their links in one place.
+
+`nextjs` `react` `prisma` `postgresql` `supabase` `tailwindcss` `link-in-bio` `linktree-clone`
 
 ---
 
@@ -16,7 +25,8 @@ LinkTree Clone lets anyone create a public profile page at a unique URL (e.g. `/
 
 - **Custom handle** — claim a unique URL for your profile
 - **Add multiple links** — store any number of links with labels
-- **Profile picture & bio** — personalize your page with an image and description
+- **Profile picture with crop tool** — upload a photo and drag/zoom to pick exactly which part is used, just like Instagram or Twitter
+- **Bio** — personalize your page with a short description
 - **Public profile page** — shareable link that anyone can visit
 - **Persistent storage** — all data saved to PostgreSQL via Prisma
 
@@ -58,3 +68,9 @@ npm run dev
 DATABASE_URL=your_postgresql_connection_string
 NEXT_PUBLIC_HOST=http://localhost:3000/
 ```
+
+---
+
+## License
+
+Distributed under the [MIT License](LICENSE).
