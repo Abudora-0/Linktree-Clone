@@ -5,7 +5,7 @@
 [![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)](https://www.prisma.io/)
 [![Supabase](https://img.shields.io/badge/Database-Supabase%20Postgres-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Live Demo](https://linkedtreee.netlify.app/)](https://linkedtreee.netlify.app/)
+[![Live Demo]((https://img.shields.io/badge/demo-online-brightgreen))](https://linkedtreee.netlify.app/)
 
 **Live Demo:** https://linkedtreee.netlify.app/
 
