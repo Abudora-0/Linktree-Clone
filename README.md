@@ -7,7 +7,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Live Demo](https://linkedtreee.netlify.app/)](https://linkedtreee.netlify.app/)
 
-**Live Demo:** https://glistening-tarsier-b0cc69.netlify.app
+**Live Demo:** https://linkedtreee.netlify.app/
 
 A full-stack Linktree clone where users can create a personalized page with a custom handle and share all their links in one place.
 
