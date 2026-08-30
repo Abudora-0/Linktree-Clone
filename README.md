@@ -51,10 +51,11 @@ npm install
 
 # Set up environment variables
 cp .env.example .env
-# Add your DATABASE_URL
+# Fill in DATABASE_URL, DIRECT_URL, NEXT_PUBLIC_HOST (see below)
 
-# Push schema to database
-npx prisma migrate dev
+# Generate the Prisma client and push the schema
+npx prisma generate
+npx prisma db push
 
 # Start development server
 npm run dev
@@ -64,10 +65,50 @@ npm run dev
 
 ## Environment Variables
 
+Copy `.env.example` to `.env` and fill in the values. Grab the two connection
+strings from the Supabase dashboard → **Connect**.
+
 ```env
-DATABASE_URL=your_postgresql_connection_string
-NEXT_PUBLIC_HOST=http://localhost:3000/
+# Transaction pooler (port 6543) — used by the app at runtime. Suited to
+# serverless (Netlify Functions). The pgbouncer/connection_limit params are
+# required for Prisma to work through the pooler.
+DATABASE_URL="postgresql://postgres.<ref>:<pw>@aws-1-<region>.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
+
+# Session pooler (port 5432) — used only by `prisma migrate` / `prisma db push`.
+DIRECT_URL="postgresql://postgres.<ref>:<pw>@aws-1-<region>.pooler.supabase.com:5432/postgres"
+
+# Public base URL of the app, with trailing slash.
+NEXT_PUBLIC_HOST="http://localhost:3000/"
 ```
+
+`schema.prisma` reads `DATABASE_URL` for queries and `DIRECT_URL` for
+migrations, so both must be set.
+
+---
+
+## Deployment (Netlify)
+
+1. Connect the repo to Netlify — pushes to `main` auto-deploy.
+2. Set the environment variables above in **Site configuration → Environment
+   variables** (mark `DATABASE_URL` and `DIRECT_URL` as *secret*, same value in
+   all deploy contexts). Set `NEXT_PUBLIC_HOST` to the live site URL.
+3. Run migrations against the database once from your machine:
+   `npx prisma db push` (or `npx prisma migrate deploy`).
+
+### Keeping the free Supabase project alive
+
+Supabase pauses free-tier projects after 7 days of inactivity. The
+[`Keep Supabase Alive`](.github/workflows/keep-alive.yml) GitHub Action pings
+the database daily to prevent this.
+
+- Add a repo secret `DATABASE_URL` (Settings → Secrets and variables → Actions)
+  with a working pooler connection string.
+- The workflow re-enables its own schedule so GitHub won't disable it after
+  60 days of repo inactivity.
+- If the project *does* get paused, a ping can't wake it — restore it from the
+  Supabase dashboard, then update the connection string wherever it's used
+  (local `.env`, Netlify vars, the GitHub secret) since the host/password may
+  have changed.
 
 ---
 
