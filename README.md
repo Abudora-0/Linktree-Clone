@@ -1,117 +1,58 @@
 # LinkTree Clone
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
-[![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)](https://www.prisma.io/)
-[![Supabase](https://img.shields.io/badge/Database-Supabase%20Postgres-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Live Demo](https://img.shields.io/badge/demo-online-brightgreen)](https://linkedtreee.netlify.app/)
+**English** | [اردو](README.ur.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Español](README.es.md)
 
-**Live Demo:** https://linkedtreee.netlify.app/
+Claim a handle, add your links and get one public page to share.
 
-A full-stack Linktree clone where users can create a personalized page with a custom handle and share all their links in one place.
-
-`nextjs` `react` `prisma` `postgresql` `supabase` `tailwindcss` `link-in-bio` `linktree-clone`
-
----
-
-## About
-
-LinkTree Clone lets anyone create a public profile page at a unique URL (e.g. `/yourhandle`) and add as many links as they want. Built with Next.js and Prisma, it uses a PostgreSQL database to persist profiles and links. The UI is clean and minimal, focused on the core Linktree experience.
-
----
+**Live demo:** https://linkedtreee.netlify.app/
 
 ## Features
 
-- **Custom handle** — claim a unique URL for your profile
-- **Add multiple links** — store any number of links with labels
-- **Profile picture with crop tool** — upload a photo and drag/zoom to pick exactly which part is used, just like Instagram or Twitter
-- **Bio** — personalize your page with a short description
-- **Public profile page** — shareable link that anyone can visit
-- **Persistent storage** — all data saved to PostgreSQL via Prisma
+- Claim your own handle, for example `/yourname`
+- Add up to 50 links (web, email or phone), each with its own label and an icon for known platforms
+- Upload a profile photo and drag and zoom to choose the crop
+- Add a short bio
+- Copy the address of your page with one click
 
----
+## Built with
 
-## Tech Stack
+Next.js 16, Prisma, PostgreSQL on Supabase and Tailwind CSS 3, hosted on Netlify.
 
-| Technology | Purpose |
-|---|---|
-| Next.js 16 | Full-stack React framework |
-| Prisma | ORM for database access |
-| PostgreSQL (Supabase) | Cloud database |
-| Tailwind CSS | Styling |
-
----
-
-## Getting Started
+## Run it locally
 
 ```bash
-# Install dependencies
 npm install
-
-# Set up environment variables
-cp .env.example .env
-# Fill in DATABASE_URL, DIRECT_URL, NEXT_PUBLIC_HOST (see below)
-
-# Generate the Prisma client and push the schema
-npx prisma generate
-npx prisma db push
-
-# Start development server
+cp .env.example .env    # set DATABASE_URL and DIRECT_URL
+npx prisma db push      # creates the tables
 npm run dev
 ```
 
----
+## Environment variables
 
-## Environment Variables
-
-Copy `.env.example` to `.env` and fill in the values. Grab the two connection
-strings from the Supabase dashboard → **Connect**.
+Both connection strings are in the Supabase dashboard under **Connect**.
 
 ```env
-# Transaction pooler (port 6543) — used by the app at runtime. Suited to
-# serverless (Netlify Functions). The pgbouncer/connection_limit params are
-# required for Prisma to work through the pooler.
-DATABASE_URL="postgresql://postgres.<ref>:<pw>@aws-1-<region>.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
+# Transaction pooler (port 6543), used by the running app
+DATABASE_URL="postgresql://postgres.<ref>:<password>@aws-1-<region>.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
 
-# Session pooler (port 5432) — used only by `prisma migrate` / `prisma db push`.
-DIRECT_URL="postgresql://postgres.<ref>:<pw>@aws-1-<region>.pooler.supabase.com:5432/postgres"
-
-# Public base URL of the app, with trailing slash.
-NEXT_PUBLIC_HOST="http://localhost:3000/"
+# Session pooler (port 5432), used by prisma db push and migrate
+DIRECT_URL="postgresql://postgres.<ref>:<password>@aws-1-<region>.pooler.supabase.com:5432/postgres"
 ```
 
-`schema.prisma` reads `DATABASE_URL` for queries and `DIRECT_URL` for
-migrations, so both must be set.
+## Deploying to Netlify
 
----
+1. Connect the repository. Every push to `main` deploys.
+2. Add the two variables under Site configuration, Environment variables.
+3. Run `npx prisma db push` once from your machine to create the tables.
 
-## Deployment (Netlify)
+## Keeping the free database awake
 
-1. Connect the repo to Netlify — pushes to `main` auto-deploy.
-2. Set the environment variables above in **Site configuration → Environment
-   variables** (mark `DATABASE_URL` and `DIRECT_URL` as *secret*, same value in
-   all deploy contexts). Set `NEXT_PUBLIC_HOST` to the live site URL.
-3. Run migrations against the database once from your machine:
-   `npx prisma db push` (or `npx prisma migrate deploy`).
+Supabase pauses a free project after 7 days without activity. The [Keep Supabase Alive](.github/workflows/keep-alive.yml) workflow queries it every day. Add a repository secret called `DATABASE_URL` for it. A paused project cannot be woken by a ping: restore it from the Supabase dashboard and update the connection string if it changed.
 
-### Keeping the free Supabase project alive
+## Contributing and security
 
-Supabase pauses free-tier projects after 7 days of inactivity. The
-[`Keep Supabase Alive`](.github/workflows/keep-alive.yml) GitHub Action pings
-the database daily to prevent this.
-
-- Add a repo secret `DATABASE_URL` (Settings → Secrets and variables → Actions)
-  with a working pooler connection string.
-- The workflow re-enables its own schedule so GitHub won't disable it after
-  60 days of repo inactivity.
-- If the project *does* get paused, a ping can't wake it — restore it from the
-  Supabase dashboard, then update the connection string wherever it's used
-  (local `.env`, Netlify vars, the GitHub secret) since the host/password may
-  have changed.
-
----
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-Distributed under the [MIT License](LICENSE).
+All rights reserved. The code is public so you can read it, but you may not copy, change, redistribute or sell it without written permission. See [LICENSE](LICENSE).
