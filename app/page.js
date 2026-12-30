@@ -323,7 +323,7 @@ export default function Home() {
             <h2 className="font-bubble font-semibold text-3xl md:text-4xl text-[#3b2f4a] mb-4">
               Grab your corner<br />of the internet 🍭
             </h2>
-            <p className="text-[#3b2f4a]/60 font-bold mb-8">Join 50M+ people using Linktree for their link in bio.</p>
+            <p className="text-[#3b2f4a]/60 font-bold mb-8">Pick a handle, add your links and share one address.</p>
             <Link href="/generate" className="candy-btn inline-block bg-[#3b2f4a] text-white text-lg px-9 py-4">
               Get started for free
             </Link>
