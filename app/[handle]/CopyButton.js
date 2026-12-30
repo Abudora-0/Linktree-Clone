@@ -1,12 +1,12 @@
 "use client"
 import { useState } from 'react'
 
-export default function CopyButton({ url }) {
+export default function CopyButton({ path }) {
   const [copied, setCopied] = useState(false)
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(window.location.origin + path)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch { /* ignore */ }

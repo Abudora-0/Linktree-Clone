@@ -2,19 +2,8 @@ import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import CopyButton from './CopyButton'
+import { detectPlatform, normalizeLink } from '@/lib/links'
 
-function detectPlatform(url = '') {
-  const u = url.toLowerCase()
-  if (u.includes('instagram'))                      return 'instagram'
-  if (u.includes('twitter') || u.includes('x.com')) return 'twitter'
-  if (u.includes('youtube') || u.includes('youtu.be')) return 'youtube'
-  if (u.includes('github'))                         return 'github'
-  if (u.includes('linkedin'))                       return 'linkedin'
-  if (u.includes('tiktok'))                         return 'tiktok'
-  if (u.includes('spotify'))                        return 'spotify'
-  if (u.includes('facebook'))                       return 'facebook'
-  return 'link'
-}
 
 // rotating candy palette for the link pills
 const CANDY_COLORS = [
@@ -52,7 +41,6 @@ export default async function Page({ params }) {
 
   if (!item) return notFound()
 
-  const profileUrl = `${process.env.NEXT_PUBLIC_HOST}${handle}`
   const initial    = handle[0]?.toUpperCase() || '?'
   const links      = Array.isArray(item.links) ? item.links : JSON.parse(item.links)
 
@@ -87,7 +75,7 @@ export default async function Page({ params }) {
           <p className="text-[#3b2f4a]/55 text-sm font-semibold text-center max-w-xs leading-relaxed">{item.desc}</p>
         )}
 
-        <CopyButton url={profileUrl} />
+        <CopyButton path={`/${item.handle}`} />
 
         <div className="w-full flex flex-col gap-3.5 mt-4">
           {links.map((l, i) => {
@@ -96,7 +84,7 @@ export default async function Page({ params }) {
             return (
               <Link
                 key={i}
-                href={l.link}
+                href={normalizeLink(l.link) ?? '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="link-btn w-full rounded-full flex items-center gap-4 px-5 py-4 border-[3px] border-white shadow-[0_6px_20px_-6px_rgba(59,47,74,0.25)]"

@@ -1,21 +1,12 @@
 "use client"
-import { useState, useRef, Suspense } from 'react'
+import { useState, useRef, useSyncExternalStore, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { detectPlatform } from '@/lib/links'
+
+const noSubscribe = () => () => {}
 
 // ── Platform icons for the live preview ───────────────────────────────────────
-function detectPlatform(url = '') {
-  const u = url.toLowerCase()
-  if (u.includes('instagram'))                  return 'instagram'
-  if (u.includes('twitter') || u.includes('x.com')) return 'twitter'
-  if (u.includes('youtube') || u.includes('youtu.be')) return 'youtube'
-  if (u.includes('github'))                     return 'github'
-  if (u.includes('linkedin'))                   return 'linkedin'
-  if (u.includes('tiktok'))                     return 'tiktok'
-  if (u.includes('spotify'))                    return 'spotify'
-  if (u.includes('facebook'))                   return 'facebook'
-  return 'link'
-}
 
 const PlatformIcon = ({ platform, size = 16 }) => {
   const icons = {
@@ -191,6 +182,7 @@ function GenerateForm() {
   const [status, setStatus] = useState(null)   // null | 'loading' | 'success' | 'error'
   const [message, setMessage] = useState('')
   const [cropSrc, setCropSrc] = useState(null)
+  const host = useSyncExternalStore(noSubscribe, () => window.location.host, () => '')
 
   const updateLink = (i, field, value) => {
     setLinks(prev => prev.map((l, idx) => idx === i ? { ...l, [field]: value } : l))
@@ -222,7 +214,7 @@ function GenerateForm() {
       const data = await res.json()
       if (data.success) {
         setStatus('success')
-        setMessage(`Your Linktree is live! Visit /${handle}`)
+        setMessage('Your Linktree is live!')
       } else {
         setStatus('error')
         setMessage(data.message || 'Something went wrong.')
@@ -245,7 +237,7 @@ function GenerateForm() {
       <div className="relative max-w-5xl mx-auto px-5 py-12 grid md:grid-cols-2 gap-10 items-start">
 
         {/* ── Form ── */}
-        <div>
+        <div className="min-w-0">
           <h1 className="font-bubble font-semibold text-3xl md:text-4xl text-[#3b2f4a] mb-1">
             Build your page 🎨
           </h1>
@@ -259,11 +251,11 @@ function GenerateForm() {
                 Your handle
               </label>
               <div className="flex items-center rounded-2xl overflow-hidden border-[2.5px] border-[#3b2f4a]/15 focus-within:border-[#ff5d73] transition-colors bg-white">
-                <span className="px-3 py-3 bg-[#fff1d6] text-[#3b2f4a]/60 text-sm font-bold border-r-[2.5px] border-[#3b2f4a]/10 whitespace-nowrap">linktr.ee/</span>
+                <span className="px-3 py-3 bg-[#fff1d6] text-[#3b2f4a]/60 text-sm font-bold border-r-[2.5px] border-[#3b2f4a]/10 whitespace-nowrap">{host}/</span>
                 <input
                   type="text"
                   value={handle}
-                  onChange={e => setHandle(e.target.value.replace(/\s/g, ''))}
+                  onChange={e => setHandle(e.target.value.replace(/[^A-Za-z0-9._-]/g, '').slice(0, 30))}
                   placeholder="yourhandle"
                   className="flex-1 px-3 py-3 text-sm text-[#3b2f4a] placeholder-[#b3a8c4] focus:outline-none bg-transparent min-w-0"
                 />
@@ -280,7 +272,7 @@ function GenerateForm() {
                   const platform = detectPlatform(l.link)
                   return (
                     <div key={i} className="flex gap-2 items-start">
-                      <div className="flex-1 flex flex-col gap-2">
+                      <div className="flex-1 min-w-0 flex flex-col gap-2">
                         <div className="flex items-center gap-2 rounded-2xl border-[2.5px] border-[#3b2f4a]/15 overflow-hidden focus-within:border-[#ff5d73] transition-colors bg-white">
                           <span className="pl-3 text-[#3b2f4a]/40 flex-shrink-0"><PlatformIcon platform={platform} size={15}/></span>
                           <input

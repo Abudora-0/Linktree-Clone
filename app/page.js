@@ -22,8 +22,8 @@ const features = [
     emoji: "🌍",
     bg: "#e0f7ee",
     accent: "#2ba884",
-    title: "Join 50M+ creators",
-    desc: "Trusted by creators, brands, and businesses worldwide to drive traffic and grow audiences.",
+    title: "No account needed",
+    desc: "No sign up and no password. Pick a handle, build your page, and share it.",
   },
 ]
 
@@ -78,7 +78,7 @@ const plans = [
     bg: "#ffe3e8",
     accent: "#ff5d73",
     badge: "Coming soon",
-    cta: "Notify me",
+    cta: "Start with Free",
     perks: ["Custom themes", "Click analytics", "Priority support"],
   },
 ]
@@ -114,7 +114,7 @@ export default function Home() {
       {/* ── Hero ── */}
       <section className="relative overflow-hidden">
         {/* floating candy shapes */}
-        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <div className="absolute inset-0 pointer-events-none select-none hidden md:block" aria-hidden="true">
           <span className="absolute top-24 left-[8%] w-10 h-10 rounded-full bg-[#ffc94d]/50 animate-bob" />
           <span className="absolute top-48 right-[12%] w-6 h-6 rounded-full bg-[#ff5d73]/40 animate-wiggle" />
           <span className="absolute bottom-24 left-[15%] w-8 h-8 rounded-lg rotate-12 bg-[#4fd1a5]/40 animate-wiggle" />
@@ -126,7 +126,7 @@ export default function Home() {
           <div className="animate-fade-in-up">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#3b2f4a]/10 text-[#3b2f4a] text-xs font-bold mb-7 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#4fd1a5] animate-pulse" />
-              50M+ creators worldwide
+              Free, no sign up
             </div>
 
             <h1 className="font-bubble font-semibold text-5xl md:text-6xl text-[#3b2f4a] leading-[1.05] mb-6">
@@ -150,12 +150,12 @@ export default function Home() {
                 type="text"
                 value={handle}
                 onChange={e => setHandle(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handle.trim() && router.push(`/generate?handle=${handle}`)}
+                onKeyDown={e => e.key === 'Enter' && handle.trim() && router.push(`/generate?handle=${encodeURIComponent(handle.trim())}`)}
                 placeholder="yourhandle"
                 className="candy-input flex-1 !rounded-full"
               />
               <button
-                onClick={() => handle.trim() && router.push(`/generate?handle=${handle}`)}
+                onClick={() => handle.trim() && router.push(`/generate?handle=${encodeURIComponent(handle.trim())}`)}
                 disabled={!handle.trim()}
                 className="candy-btn bg-[#ff5d73] text-white text-sm px-6 py-3.5 whitespace-nowrap"
               >
